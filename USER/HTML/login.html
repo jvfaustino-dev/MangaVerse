@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teladelogin</title>
+    <link rel="stylesheet" href="../CSS/stylesheet.css">
+</head>
+
+<body>
+    <main class="pagina-acesso">
+        <section class="painel-acesso painel-login">
+
+            <aside class="lado-marca">
+                <div class="marca">MANGÁVERSE<span>.</span></div>
+
+                <header class="cabecalho-acesso">
+                    <span class="texto-superior">BEM-VINDO DE VOLTA</span>
+                    <h1>Identificação de Conta</h1>
+                    <p>Acesse sua conta e continue sua jornada.</p>
+                </header>
+
+                <div class="rodape-acesso">
+                    MANGAVERSE <span>—</span> SUA HISTÓRIA COMEÇA AQUI
+                </div>
+            </aside>
+
+            <div class="lado-formulario">
+               <form action="../PHP/login.php" method="POST" class="formulario-acesso">
+
+                    <label for="campo-usuario-email">Usuário ou Email</label>
+                    <input id="campo-usuario-email" type="text" name="txt_usuario"
+                           placeholder="Digite seu usuário ou email" required>
+
+                    <label for="campo-senha">Senha</label>
+                    <input id="campo-senha" type="password" name="txt_senha"
+                           placeholder="Digite sua senha" required>
+
+                    <button class="botao-principal" type="submit">Entrar</button>
+                    <a class="botao-secundario" href="cadastro.html">Ainda não tem conta? Criar conta</a>
+                </form>
+            </div>
+
+        </section>
+    </main>
+</body>
+</html>

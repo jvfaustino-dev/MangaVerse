@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeladeCadastro</title>
+    <link rel="stylesheet" href="../CSS/stylesheet.css">
+</head>
+
+<body>
+    <main class="pagina-acesso">
+        <section class="painel-acesso painel-cadastro">
+
+            <aside class="lado-marca">
+                <div class="marca">MANGÁVERSE<span>.</span></div>
+
+                <header class="cabecalho-acesso">
+                    <span class="texto-superior">ENTRE PARA O UNIVERSO</span>
+                    <h1>Cadastro de Contas</h1>
+                    <p>Crie sua conta e descubra sua próxima leitura.</p>
+                </header>
+
+                <div class="rodape-acesso">
+                    MANGAVERSE <span>—</span> SUA HISTÓRIA COMEÇA AQUI
+                </div>
+            </aside>
+
+            <div class="lado-formulario">
+                <form action="../PHP/gravar.php" method="post" class="formulario-acesso">
+
+                    <label for="campo-usuario">Usuário</label>
+                    <input id="campo-usuario" type="text" name="txt_usuario"
+                           placeholder="Digite seu usuário" required>
+
+                    <label for="campo-email">E-mail</label>
+                    <input id="campo-email" type="email" name="txt_email"
+                           placeholder="Digite seu E-mail" required>
+
+                    <label for="campo-senha">Senha</label>
+                    <input id="campo-senha" type="password" name="txt_senha"
+                           placeholder="Crie uma senha" required>
+
+                    <label for="campo-confirmar-senha">Confirmar senha</label>
+                    <input id="campo-confirmar-senha" type="password" name="txt_rsenha"
+                           placeholder="Digite a senha novamente" required>
+
+                    <button class="botao-principal" type="submit">Criar conta</button>
+                    <a class="botao-secundario" href="login.html">← Já tenho conta, voltar ao login</a>
+                </form>
+            </div>
+
+        </section>
+    </main>
+</body>
+</html>

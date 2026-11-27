@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1100</width><height>760</height></rect></property>
+  <property name="minimumSize"><size><width>820</width><height>700</height></size></property>
+  <property name="windowTitle"><string>Mangáverse | Painel administrativo</string></property>
+  <property name="styleSheet"><string notr="true">
+QWidget#Form { background-color: #000000; }
+
+QFrame#shell { background-color: #111111; border: 1px solid #2e2e2e; border-radius: 20px; }
+QFrame#artPanel, QFrame#formPanel { background: transparent; border: none; }
+
+QLabel { background: transparent; border: none; font-family: Arial; color: #d9d9d9; }
+QLabel#lbl_logo { color: #ffffff; font-size: 24px; font-weight: 900; letter-spacing: 3px; }
+QLabel#lbl_eyebrow { color: #bdbdbd; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+QLabel#lbl_ola { color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: bold; }
+QLabel#lbl_art_desc { color: #a8a8a8; font-size: 14px; }
+QLabel#lbl_rodape { color: #7a7a7a; font-size: 10px; letter-spacing: 2px; }
+
+QLabel#lbl_kicker { color: #8c8c8c; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+QLabel#lbl_titulo { color: #f5f5f5; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: bold; }
+QLabel#lbl_desc { color: #8f8f8f; font-size: 14px; }
+
+QFrame#cardAdmin { background-color: #0a0a0a; border: 1px solid #333333; border-radius: 6px; }
+QLabel#lbl_card_titulo { color: #8c8c8c; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+QLabel#lbl_adm_nome { color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: bold; }
+QLabel#lbl_card_info { color: #a8a8a8; font-size: 13px; }
+QLabel#lbl_proximos { color: #6e6e6e; font-size: 12px; }
+
+QPushButton#btn_sair {
+    background-color: #f2f2f2; color: #000000;
+    border: 1px solid #f2f2f2; border-radius: 4px;
+    padding: 12px 14px; font-size: 13px; font-weight: bold; letter-spacing: 2px;
+}
+QPushButton#btn_sair:hover { background-color: #000000; color: #ffffff; border: 1px solid #ffffff; }
+QPushButton#btn_sair:pressed { background-color: #3a3a3a; color: #ffffff; border: 1px solid #8c8c8c; }
+
+QPushButton#btn_voltar_login {
+    background: transparent; color: #bdbdbd; border: none;
+    padding: 8px; font-size: 13px; font-weight: bold;
+}
+QPushButton#btn_voltar_login:hover { color: #ffffff; text-decoration: underline; }
+
+QLabel#lbl_resumo { color: #a8a8a8; font-size: 12px; letter-spacing: 1px; }
+
+QComboBox {
+    background-color: #0a0a0a; color: #ffffff;
+    border: 1px solid #333333; border-radius: 4px;
+    padding: 8px 14px; font-size: 13px; min-width: 120px;
+}
+QComboBox:hover { border: 1px solid #5c5c5c; }
+QComboBox:focus { border: 1px solid #ffffff; }
+QComboBox::drop-down { border: none; width: 26px; }
+QComboBox::down-arrow {
+    image: none; width: 0px; height: 0px; margin-right: 8px;
+    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid #bdbdbd;
+}
+QComboBox QAbstractItemView {
+    background-color: #0a0a0a; color: #f2f2f2; border: 1px solid #333333;
+    selection-background-color: #3a3a3a; selection-color: #ffffff; outline: 0;
+}
+
+QTableWidget {
+    background-color: #0a0a0a; alternate-background-color: #101010; color: #e6e6e6;
+    border: 1px solid #2e2e2e; border-radius: 4px; gridline-color: #1c1c1c;
+    selection-background-color: #3a3a3a; selection-color: #ffffff; font-size: 13px;
+}
+QTableWidget::item { padding: 6px 8px; }
+QHeaderView::section {
+    background-color: #161616; color: #bdbdbd; border: none; border-bottom: 1px solid #2e2e2e;
+    padding: 8px; font-size: 11px; font-weight: bold; letter-spacing: 2px;
+}
+QTableCornerButton::section { background-color: #161616; border: none; }
+QScrollBar:vertical { background: #0a0a0a; width: 10px; margin: 0; }
+QScrollBar::handle:vertical { background: #3a3a3a; border-radius: 5px; min-height: 24px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+QPushButton#btn_aprovar {
+    background-color: #f2f2f2; color: #000000;
+    border: 1px solid #f2f2f2; border-radius: 4px;
+    padding: 12px 14px; font-size: 12px; font-weight: bold; letter-spacing: 2px;
+}
+QPushButton#btn_aprovar:hover { background-color: #000000; color: #ffffff; border: 1px solid #ffffff; }
+QPushButton#btn_aprovar:pressed { background-color: #3a3a3a; color: #ffffff; border: 1px solid #8c8c8c; }
+
+QPushButton#btn_bloquear, QPushButton#btn_atualizar {
+    background: transparent; color: #f2f2f2;
+    border: 1px solid #6e6e6e; border-radius: 4px;
+    padding: 12px 14px; font-size: 12px; font-weight: bold; letter-spacing: 2px;
+}
+QPushButton#btn_bloquear:hover, QPushButton#btn_atualizar:hover { background-color: #f2f2f2; color: #000000; border: 1px solid #f2f2f2; }
+QPushButton#btn_atualizar { padding: 8px 14px; }
+</string></property>
+  <layout class="QGridLayout" name="gridPage">
+   <property name="leftMargin"><number>30</number></property><property name="topMargin"><number>30</number></property><property name="rightMargin"><number>30</number></property><property name="bottomMargin"><number>30</number></property>
+   <item row="0" column="0" alignment="Qt::AlignCenter">
+    <widget class="QFrame" name="shell">
+     <property name="minimumSize"><size><width>760</width><height>640</height></size></property>
+     <property name="maximumSize"><size><width>1040</width><height>700</height></size></property>
+     <layout class="QHBoxLayout" name="shellLayout">
+      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
+      <item><widget class="PainelEspiral" name="artPanel"><property name="minimumSize"><size><width>250</width><height>0</height></size></property><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>6</horstretch><verstretch>0</verstretch></sizepolicy></property><layout class="QVBoxLayout" name="artLayout"><property name="leftMargin"><number>32</number></property><property name="topMargin"><number>40</number></property><property name="rightMargin"><number>32</number></property><property name="bottomMargin"><number>35</number></property><item><widget class="QLabel" name="lbl_logo"><property name="text"><string>MANGÁVERSE&lt;span style=" color:#8c8c8c;"&gt;.&lt;/span&gt;</string></property><property name="textFormat"><enum>Qt::RichText</enum></property></widget></item><item><spacer name="sp_1"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>30</height></size></property></spacer></item><item><widget class="QLabel" name="lbl_eyebrow"><property name="text"><string>ÁREA RESTRITA · EQUIPE</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="sp_2"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item><item><widget class="QLabel" name="lbl_ola"><property name="text"><string>Olá.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="sp_3"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item><item><widget class="QLabel" name="lbl_art_desc"><property name="text"><string>Você está conectado ao painel administrativo.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="sp_4"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item><item><widget class="QPushButton" name="btn_sair"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>SAIR DA CONTA</string></property></widget></item><item><spacer name="sp_5"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>6</height></size></property></spacer></item><item><widget class="QPushButton" name="btn_voltar_login"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>← Voltar à tela de login</string></property></widget></item><item><spacer name="sp_6"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property></spacer></item><item><widget class="QLabel" name="lbl_rodape"><property name="text"><string>ACESSO EXCLUSIVO · MANGÁVERSE</string></property><property name="wordWrap"><bool>true</bool></property></widget></item></layout></widget></item>
+      <item><widget class="PainelFormulario" name="formPanel"><property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>14</horstretch><verstretch>0</verstretch></sizepolicy></property><layout class="QVBoxLayout" name="formLayout"><property name="leftMargin"><number>36</number></property><property name="topMargin"><number>34</number></property><property name="rightMargin"><number>36</number></property><property name="bottomMargin"><number>28</number></property><item><widget class="QLabel" name="lbl_kicker"><property name="text"><string>PAINEL ADMINISTRATIVO</string></property></widget></item><item><widget class="QLabel" name="lbl_titulo"><property name="text"><string>Cadastros de clientes.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><widget class="QLabel" name="lbl_desc"><property name="text"><string>Aprove ou bloqueie quem se cadastrou no site da loja.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="sp_9"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property></spacer></item><item><widget class="QFrame" name="cardAdmin"><layout class="QHBoxLayout" name="cardLayout"><property name="leftMargin"><number>20</number></property><property name="topMargin"><number>12</number></property><property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>12</number></property><item><widget class="QLabel" name="lbl_card_titulo"><property name="text"><string>ADMINISTRADOR CONECTADO</string></property></widget></item><item><spacer name="sp_7"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item><item><widget class="QLabel" name="lbl_adm_nome"><property name="text"><string>administrador</string></property></widget></item></layout></widget></item><item><spacer name="sp_10"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property></spacer></item><item><layout class="QHBoxLayout" name="filtroRow"><property name="spacing"><number>12</number></property><item><widget class="QComboBox" name="cmb_filtro"/></item><item><spacer name="sp_8"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item><item><widget class="QLabel" name="lbl_resumo"><property name="text"><string></string></property></widget></item><item><widget class="QPushButton" name="btn_atualizar"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>ATUALIZAR</string></property></widget></item></layout></item><item><spacer name="sp_11"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item><item><widget class="QTableWidget" name="tbl_clientes"><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="alternatingRowColors"><bool>true</bool></property><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property><property name="showGrid"><bool>false</bool></property><property name="columnCount"><number>3</number></property><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><column><property name="text"><string>USUÁRIO</string></property></column><column><property name="text"><string>E-MAIL</string></property></column><column><property name="text"><string>SITUAÇÃO</string></property></column></widget></item><item><spacer name="sp_12"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property></spacer></item><item><layout class="QHBoxLayout" name="botoesRow"><property name="spacing"><number>12</number></property><item><widget class="QPushButton" name="btn_aprovar"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>APROVAR CADASTRO</string></property></widget></item><item><widget class="QPushButton" name="btn_bloquear"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>BLOQUEAR CADASTRO</string></property></widget></item></layout></item></layout></widget></item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget><class>PainelEspiral</class><extends>QFrame</extends><header>espiral.h</header><container>1</container></customwidget>
+  <customwidget><class>PainelFormulario</class><extends>QFrame</extends><header>espiral.h</header><container>1</container></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
