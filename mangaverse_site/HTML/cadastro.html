@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeladeCadastro</title>
+    <link rel="stylesheet" href="../CSS/stylesheet.css">
+</head>
+
+<body>
+    <main class="pagina-acesso">
+        <section class="painel-acesso painel-cadastro">
+
+            <aside class="lado-marca">
+                <div class="marca">MANGÁVERSE<span>.</span></div>
+
+                <header class="cabecalho-acesso">
+                    <span class="texto-superior">ENTRE PARA O UNIVERSO</span>
+                    <h1>Cadastro de Contas</h1>
+                    <p>Crie sua conta e descubra sua próxima leitura.</p>
+                </header>
+
+                <div class="rodape-acesso">
+                    MANGAVERSE <span>—</span> SUA HISTÓRIA COMEÇA AQUI
+                </div>
+            </aside>
+
+            <div class="lado-formulario">
+                <form action="../PHP/gravar.php" method="post" class="formulario-acesso" novalidate>
+
+                    <div id="mensagem-erro" class="mensagem-erro" role="alert" hidden>
+                        <span class="icone">!</span>
+                        <p id="mensagem-texto"></p>
+                    </div>
+
+                    <label for="campo-usuario">Usuário</label>
+                    <input id="campo-usuario" type="text" name="txt_usuario"
+                           placeholder="Digite seu usuário" required>
+
+                    <label for="campo-email">E-mail</label>
+                    <input id="campo-email" type="email" name="txt_email"
+                           placeholder="Digite seu E-mail" required>
+
+                    <label for="campo-senha">Senha</label>
+                    <input id="campo-senha" type="password" name="txt_senha"
+                           placeholder="Crie uma senha" required>
+
+                    <label for="campo-confirmar-senha">Confirmar senha</label>
+                    <input id="campo-confirmar-senha" type="password" name="txt_rsenha"
+                           placeholder="Digite a senha novamente" required>
+
+                    <button class="botao-principal" type="submit">Criar conta</button>
+                    <a class="botao-secundario" href="login.html">← Já tenho conta, voltar ao login</a>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+    (function () {
+        var mensagens = {
+            vazio:     'Preencha todos os campos.',
+            email:     'Digite um e-mail completo, por exemplo nome@gmail.com.',
+            curta:     'A senha precisa ter pelo menos 8 caracteres.',
+            diferente: 'As senhas não conferem.',
+            existe:    'Este usuário ou e-mail já está cadastrado.',
+            banco:     'Não foi possível concluir o cadastro. Tente novamente.'
+        };
+
+        var form    = document.querySelector('.formulario-acesso');
+        var caixa   = document.getElementById('mensagem-erro');
+        var texto   = document.getElementById('mensagem-texto');
+        var usuario = document.getElementById('campo-usuario');
+        var email   = document.getElementById('campo-email');
+        var senha   = document.getElementById('campo-senha');
+        var rsenha  = document.getElementById('campo-confirmar-senha');
+        var todos   = [usuario, email, senha, rsenha];
+
+        function limpar() {
+            todos.forEach(function (c) { c.classList.remove('invalido'); });
+        }
+
+        function mostrar(mensagem, campos) {
+            limpar();
+            texto.textContent = mensagem;
+            caixa.hidden = false;
+            caixa.classList.remove('tremer');
+            void caixa.offsetWidth;
+            caixa.classList.add('tremer');
+            campos.forEach(function (c) { c.classList.add('invalido'); });
+            if (campos.length) { campos[0].focus(); }
+        }
+
+        todos.forEach(function (c) {
+            c.addEventListener('input', function () { c.classList.remove('invalido'); });
+        });
+
+        // Validação na própria página, antes de enviar para o PHP
+        form.addEventListener('submit', function (e) {
+            var vazios = todos.filter(function (c) { return c.value.trim() === ''; });
+            var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+            var erro = null, campos = [];
+
+            if (vazios.length) {
+                erro = 'vazio'; campos = vazios;
+            } else if (!emailOk) {
+                erro = 'email'; campos = [email];
+            } else if (senha.value.length < 8) {
+                erro = 'curta'; campos = [senha, rsenha];
+            } else if (senha.value !== rsenha.value) {
+                erro = 'diferente'; campos = [senha, rsenha];
+            }
+
+            if (erro) {
+                e.preventDefault();
+                mostrar(mensagens[erro], campos);
+            } else {
+                // guarda usuário e e-mail para não precisar digitar de novo se o PHP recusar
+                try {
+                    sessionStorage.setItem('cad_usuario', usuario.value);
+                    sessionStorage.setItem('cad_email', email.value);
+                } catch (x) {}
+            }
+        });
+
+        // Erro vindo do PHP (?erro=...)
+        var erroPhp = new URLSearchParams(window.location.search).get('erro');
+        if (erroPhp && mensagens[erroPhp]) {
+            try {
+                usuario.value = sessionStorage.getItem('cad_usuario') || '';
+                email.value   = sessionStorage.getItem('cad_email') || '';
+            } catch (x) {}
+            var alvo = erroPhp === 'existe' ? [usuario, email] :
+                       erroPhp === 'email' ? [email] :
+                       (erroPhp === 'curta' || erroPhp === 'diferente') ? [senha, rsenha] : [];
+            mostrar(mensagens[erroPhp], alvo);
+            history.replaceState(null, '', window.location.pathname);
+        } else {
+            try { sessionStorage.removeItem('cad_usuario'); sessionStorage.removeItem('cad_email'); } catch (x) {}
+        }
+    })();
+    </script>
+</body>
+</html>
